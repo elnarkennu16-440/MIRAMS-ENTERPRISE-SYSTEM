@@ -1,0 +1,118 @@
+/* Dashboard & Main Layout Styling */
+.app-container {
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  display: flex;
+}
+
+.sidebar-container {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: 17.5rem;
+  background-color: #0d1527;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #1e293b;
+  transition: transform 0.2s ease-in-out;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-container {
+    position: static;
+    transform: none !important;
+  }
+}
+
+.sidebar-brand {
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.user-badge-card {
+  padding: 1rem;
+  margin: 1rem 0.75rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #182238 0%, #0f172a 100%);
+  border: 1px solid #1e293b;
+}
+
+.nav-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav-item-active {
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.nav-item-inactive {
+  color: #94a3b8;
+}
+
+.nav-item-inactive:hover {
+  background-color: #182238;
+  color: #f1f5f9;
+}
+
+.top-header {
+  height: 4.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.metric-card {
+  background-color: #ffffff;
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.analytics-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .analytics-grid-2 {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.chart-card {
+  background-color: #ffffff;
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
