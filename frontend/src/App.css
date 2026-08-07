@@ -1,506 +1,346 @@
-/* --- Original Styles (Preserved) --- */
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-}
-.counter:hover {
-  border-color: var(--accent-border);
-}
-.counter:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* ==========================================
+   PHASE 16: FULL DARK INDUSTRIAL WORKSPACE OVERHAUL
+   Complete Clean Styles (No Accidental Text Borders)
+   ========================================== */
+
+/* ------------------------------------------
+   1. CUSTOM DARK THEME SCROLLBARS
+   ------------------------------------------ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.hero {
-  position: relative;
-}
-.hero .base,
-.hero .framework,
-.hero .vite {
-  inset-inline: 0;
-  margin: 0 auto;
-}
-.hero .base {
-  width: 170px;
-  position: relative;
-  z-index: 0;
-}
-.hero .framework,
-.hero .vite {
-  position: absolute;
-}
-.hero .framework {
-  z-index: 1;
-  top: 34px;
-  height: 28px;
-  transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
-}
-.hero .vite {
-  z-index: 0;
-  top: 107px;
-  height: 26px;
-  width: auto;
-  transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
+::-webkit-scrollbar-track {
+  background: #020617;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-}
-@media (max-width: 1024px) {
-  #center {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 2px solid #020617;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-}
-#next-steps > div {
-  flex: 1 1 0;
-  padding: 32px;
-}
-@media (max-width: 1024px) {
-  #next-steps > div {
-    padding: 24px 20px;
-  }
-}
-#next-steps .icon {
-  margin-bottom: 16px;
-  width: 22px;
-  height: 22px;
-}
-@media (max-width: 1024px) {
-  #next-steps {
-    flex-direction: column;
-    text-align: center;
-  }
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-}
-@media (max-width: 1024px) {
-  #docs {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b #020617;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-}
-#next-steps ul .logo {
-  height: 18px;
-}
-#next-steps ul a {
-  color: var(--text-h);
-  font-size: 16px;
-  border-radius: 6px;
-  background: var(--social-bg);
-  display: flex;
-  padding: 6px 12px;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  transition: box-shadow 0.3s;
-}
-#next-steps ul a:hover {
-  box-shadow: var(--shadow);
-}
-#next-steps ul a .button-icon {
-  height: 18px;
-  width: 18px;
-}
-@media (max-width: 1024px) {
-  #next-steps ul {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  #next-steps ul li {
-    flex: 1 1 calc(50% - 8px);
-  }
-  #next-steps ul a {
-    width: 100%;
-    justify-content: center;
-    box-sizing: border-box;
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-}
-@media (max-width: 1024px) {
-  #spacer {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-}
-.ticks::before,
-.ticks::after {
-  content: '';
-  position: absolute;
-  top: -4.5px;
-  border: 5px solid transparent;
-}
-.ticks::before {
-  left: 0;
-  border-left-color: var(--border);
-}
-.ticks::after {
-  right: 0;
-  border-right-color: var(--border);
-}
-
-/* --- Modern Light Blue Theme Design Tokens --- */
+/* ------------------------------------------
+   2. ROOT & BASE CONTAINERS
+   ------------------------------------------ */
 :root {
-  --mirams-bg: #f8fafc;
-  --mirams-card: #ffffff;
-  --mirams-primary: #2563eb; /* Royal Blue */
-  --mirams-primary-hover: #1d4ed8;
-  --mirams-primary-light: #eff6ff;
-  --mirams-text-main: #0f172a;
-  --mirams-text-muted: #64748b;
-  --mirams-text-light: #94a3b8;
-  --mirams-border: #e2e8f0;
+  --mirams-bg: #020617;
+  --mirams-card: #0f172a;
+  --mirams-primary: #f59e0b;
+  --mirams-primary-hover: #d97706;
+  --mirams-primary-light: rgba(245, 158, 11, 0.15);
+  --mirams-text-main: #f8fafc;
+  --mirams-text-muted: #94a3b8;
+  --mirams-text-light: #64748b;
+  --mirams-border: #1e293b;
   --mirams-danger: #ef4444;
   --mirams-warning: #f59e0b;
   --mirams-success: #10b981;
-  --mirams-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --mirams-radius: 1rem;
+  --mirams-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  --mirams-radius: 1.25rem;
 }
 
-/* --- Layout & General --- */
-.mirams-container {
-  min-height: 100vh;
-  width: 100%;
+html, body, #root, .mirams-container {
+  background-color: #020617 !important;
+  color: #f8fafc !important;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  color: var(--mirams-text-main);
-  background-color: var(--mirams-bg);
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
-/* --- Login Page --- */
-.mirams-login-wrapper {
-  display: flex;
-  min-height: 100vh;
+/* ------------------------------------------
+   3. UNIVERSAL MOBILE TABLE & MODULE OVERFLOW
+   ------------------------------------------ */
+.mirams-dashboard-content, 
+.mirams-container > div,
+main > div {
   width: 100%;
-  background-color: var(--mirams-bg);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
-.mirams-login-hero {
-  display: none;
-  width: 50%;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: white;
-  padding: 4rem;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
+div[class*="overflow"], 
+table, 
+.table-responsive {
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
 }
 
-@media (min-width: 1024px) {
-  .mirams-login-hero {
-    display: flex;
+table {
+  width: 100% !important;
+  border-collapse: collapse;
+  background-color: transparent !important;
+  color: #f8fafc !important;
+}
+
+thead, tr.bg-slate-50, tr.bg-gray-50 {
+  background-color: rgba(2, 6, 23, 0.9) !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+th {
+  color: #fbbf24 !important;
+  font-size: 0.725rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 0.75rem 0.5rem !important;
+  white-space: nowrap !important;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(245, 158, 11, 0.05) !important;
+}
+
+td {
+  color: #e2e8f0 !important;
+  padding: 0.75rem 0.5rem !important;
+  font-size: 0.825rem !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 640px) {
+  th {
+    font-size: 0.65rem !important;
+    padding: 0.5rem 0.35rem !important;
+  }
+  td {
+    font-size: 0.75rem !important;
+    padding: 0.5rem 0.35rem !important;
   }
 }
 
-.mirams-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.mirams-hero-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background-color: #3b82f6;
-  box-shadow: 0 0 8px #3b82f6;
-}
-
-.mirams-hero-content h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.025em;
-}
-
-.mirams-hero-content p {
-  color: #cbd5e1;
-  font-size: 1.125rem;
-  line-height: 1.6;
-}
-
-.mirams-hero-footer {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 1rem;
-}
-
-.mirams-login-form-side {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-}
-
-@media (min-width: 1024px) {
-  .mirams-login-form-side {
-    width: 50%;
-  }
-}
-
-.mirams-login-card {
-  max-width: 28rem;
-  width: 100%;
-  background: var(--mirams-card);
-  padding: 2.5rem;
-  border-radius: var(--mirams-radius);
-  box-shadow: var(--mirams-shadow);
-  border: 1px solid var(--mirams-border);
-}
-
-.mirams-logo-icon {
-  width: 3.5rem;
-  height: 3.5rem;
-  background-color: var(--mirams-primary);
-  color: white;
-  border-radius: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.mirams-login-card h2 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: var(--mirams-text-main);
-  margin-bottom: 0.5rem;
-}
-
-.mirams-login-card p {
-  color: var(--mirams-text-muted);
-  font-size: 0.875rem;
-  margin-bottom: 2rem;
-}
-
-.mirams-form-group {
-  margin-bottom: 1.25rem;
-}
-
-.mirams-form-label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--mirams-text-main);
-  margin-bottom: 0.5rem;
-}
-
-.mirams-input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  background-color: white;
-  border: 1px solid var(--mirams-border);
-  border-radius: 0.75rem;
-  outline: none;
-  color: var(--mirams-text-main);
-  transition: all 0.2s;
-}
-
-.mirams-input:focus {
-  border-color: var(--mirams-primary);
-  box-shadow: 0 0 0 4px var(--mirams-primary-light);
-}
-
-.mirams-error-alert {
-  padding: 0.75rem;
-  background-color: #fef2f2;
-  border: 1px solid #fee2e2;
-  color: var(--mirams-danger);
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  margin-bottom: 1.25rem;
-}
-
-.mirams-btn-primary {
-  width: 100%;
-  padding: 0.875rem;
-  background-color: var(--mirams-primary);
-  color: white;
-  font-weight: 600;
-  border-radius: 0.75rem;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.mirams-btn-primary:hover:not(:disabled) {
-  background-color: var(--mirams-primary-hover);
-  transform: translateY(-1px);
-}
-
-.mirams-btn-primary:disabled {
-  background-color: #93c5fd;
-  cursor: not-allowed;
-}
-
-/* --- Dashboard --- */
-.mirams-dashboard-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.5rem;
-}
-
-.mirams-metric-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .mirams-metric-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1280px) {
-  .mirams-metric-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.mirams-card {
-  background-color: var(--mirams-card);
-  padding: 1.5rem;
-  border-radius: var(--mirams-radius);
-  border: 1px solid var(--mirams-border);
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+/* ------------------------------------------
+   4. CARDS & MODULES
+   ------------------------------------------ */
+.bg-white, 
+.mirams-card, 
+.mirams-module-placeholder {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 1.25rem !important;
 }
 
 .mirams-card:hover {
-  box-shadow: var(--mirams-shadow);
+  border-color: rgba(245, 158, 11, 0.3) !important;
 }
 
-.mirams-metric-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* ------------------------------------------
+   5. FORM INPUTS & SEARCH BARS
+   ------------------------------------------ */
+input, select, textarea, .mirams-input {
+  background-color: #020617 !important;
+  border: 1px solid #1e293b !important;
+  color: #ffffff !important;
+  border-radius: 0.75rem !important;
+  max-width: 100%;
 }
 
-.mirams-metric-info p {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--mirams-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 0;
+input::placeholder, textarea::placeholder {
+  color: #64748b !important;
 }
 
-.mirams-metric-info h4 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--mirams-text-main);
-  margin: 0.25rem 0;
+input:focus, select:focus, textarea:focus {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+  outline: none !important;
 }
 
-.mirams-metric-badge {
-  font-size: 0.75rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
+/* ------------------------------------------
+   6. TEXT COLOR CORRECTIONS
+   ------------------------------------------ */
+.text-slate-900, .text-slate-800, .text-slate-700, .text-gray-900, .text-gray-800 {
+  color: #ffffff !important;
 }
 
-.mirams-badge-success { color: var(--mirams-success); }
-.mirams-badge-warning { color: var(--mirams-warning); }
-.mirams-badge-info { color: var(--mirams-primary); }
-
-.mirams-icon-wrapper {
-  padding: 0.875rem;
-  border-radius: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.text-slate-600, .text-slate-500, .text-gray-600, .text-gray-500 {
+  color: #94a3b8 !important;
 }
 
-.mirams-icon-blue { background-color: var(--mirams-primary-light); color: var(--mirams-primary); }
-.mirams-icon-amber { background-color: #fffbeb; color: #d97706; }
-.mirams-icon-red { background-color: #fef2f2; color: #dc2626; }
-.mirams-icon-emerald { background-color: #ecfdf5; color: #10b981; }
-
-.mirams-charts-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+.text-slate-400, .text-gray-400 {
+  color: #cbd5e1 !important;
 }
 
-@media (min-width: 1024px) {
-  .mirams-charts-row {
-    grid-template-columns: 2fr 1fr;
+/* ------------------------------------------
+   7. STATUS BADGES (SPECIFIC SELECTORS - NO ACCIDENTAL TEXT BORDERS)
+   ------------------------------------------ */
+.mirams-badge-success {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+.mirams-badge-warning {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+.mirams-badge-info {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+
+.mirams-badge-danger {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+/* ------------------------------------------
+   8. BUTTONS & MODALS
+   ------------------------------------------ */
+.btn-primary {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+  color: #020617 !important;
+  font-weight: 800 !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25) !important;
+}
+
+.btn-primary:hover {
+  opacity: 0.95 !important;
+  transform: translateY(-1px) !important;
+}
+
+div[role="dialog"], div[class*="modal"] {
+  background-color: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  color: #ffffff !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+  max-width: 92vw !important;
+  margin: 1rem auto !important;
+}
+
+/* Permanent Reset for Outlines on Text Elements */
+h1, h2, h3, h4, h5, h6, span, p, a, div, label, button {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+*:focus, *:focus-visible, *:focus-within {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ------------------------------------------
+   9. DASHBOARD SPECIFIC & CHARTS
+   ------------------------------------------ */
+.apexcharts-text { fill: #94a3b8 !important; }
+.apexcharts-legend-text { color: #cbd5e1 !important; }
+.apexcharts-tooltip { background: #020617 !important; border: 1px solid #334155 !important; color: #ffffff !important; }
+
+.mirams-dashboard-content { display: flex; flex-direction: column; gap: 1.5rem; animation: fadeIn 0.3s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.mirams-metric-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 768px) { .mirams-metric-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1280px) { .mirams-metric-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.mirams-metric-card { display: flex; align-items: center; justify-content: space-between; }
+.mirams-metric-info p { font-size: 0.7rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; margin: 0; }
+.mirams-metric-info h4 { font-size: 1.85rem; font-weight: 900; color: #ffffff; margin: 0.25rem 0; }
+.mirams-metric-badge { font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.5rem; border-radius: 9999px; margin-top: 0.35rem; }
+.mirams-icon-wrapper { width: 3.25rem; height: 3.25rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; }
+.mirams-icon-blue { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+.mirams-charts-row { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 1024px) { .mirams-charts-row { grid-template-columns: 2fr 1fr; } }
+.mirams-card-title { font-size: 0.95rem; font-weight: 800; color: #ffffff; margin-bottom: 1.25rem; letter-spacing: 0.025em; }
+
+@media (max-width: 768px) { .mirams-charts-row { grid-template-columns: 1fr !important; } }
+
+/* ==========================================
+   PHASE 17: SEQUENTIAL 3D FLIP CARD ENGINE (60 FPS GPU-ACCELERATED)
+   ========================================== */
+
+/* Perspective Wrapper */
+.mirams-flip-perspective {
+  perspective: 1000px;
+  will-change: transform;
+}
+
+/* 3D Entry Animation (Cascade Staggered Flip) */
+@keyframes miramsCascadeFlip {
+  0% {
+    opacity: 0;
+    transform: rotateY(-90deg) scale(0.92);
+  }
+  60% {
+    transform: rotateY(10deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
   }
 }
 
-.mirams-card-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--mirams-text-main);
-  margin-bottom: 1.5rem;
+/* ==========================================
+   PHASE 17: TRUE 3D SEQUENTIAL CARD FLIP ENGINE
+   ========================================== */
+
+/* 3D Perspective Wrapper */
+.flip-card-perspective {
+  perspective: 1200px;
 }
 
-.mirams-module-placeholder {
-  background-color: white;
-  border-radius: var(--mirams-radius);
-  padding: 3rem;
-  border: 1px solid var(--mirams-border);
-  text-align: center;
+/* Inner 3D Container */
+.flip-card-inner-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 
-.mirams-module-placeholder h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--mirams-text-main);
-  margin-bottom: 0.5rem;
+/* Flipped State (180 deg Y Rotation) */
+.flip-card-inner-wrapper.is-flipped {
+  transform: rotateY(180deg);
 }
 
-.mirams-module-placeholder p {
-  color: var(--mirams-text-muted);
+/* Front and Back Face Panels */
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+  transform: translateZ(0); /* GPU acceleration */
+}
+
+/* Front Face */
+.flip-card-front {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+/* Back Face */
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.25);
 }

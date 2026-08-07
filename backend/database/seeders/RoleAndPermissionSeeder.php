@@ -66,21 +66,24 @@ class RoleAndPermissionSeeder extends Seeder
             ],
         ];
 
-        foreach ($accounts as $acc) {
-            // 1. Siguraduhing umiiral ang Spatie Role
-            $role = Role::firstOrCreate(['name' => $acc['role']]);
-
-            // 2. Lumikha o i-update ang User Credentials
-            $user = User::updateOrCreate(
-                ['email' => $acc['email']],
+       foreach ($accounts as $acc) {
+            $user = User::firstOrCreate(
+                ['email' => strtolower($acc['email'])],
                 [
-                    'name'     => $acc['name'],
+                    'name' => $acc['name'],
                     'password' => Hash::make($acc['password']),
+                    'status' => 'approved', // Explicitly set as approved
+                    'department_name' => 'System Central',
                 ]
             );
 
-            // 3. I-bind ang Spatie Role
-            $user->syncRoles([$role]);
+            // Force update status to approved & reset password hash to guarantee entry
+            $user->update([
+                'password' => Hash::make($acc['password']),
+                'status' => 'approved'
+            ]);
+
+            $user->syncRoles([$acc['role']]);
         }
     }
 }

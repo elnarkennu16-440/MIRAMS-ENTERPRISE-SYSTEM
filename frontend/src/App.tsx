@@ -11,11 +11,19 @@ import UsersAndRoles from './components/users/UsersAndRoles';
 import MasterData from './components/master/MasterData';
 import ReportsAnalytics from './components/reports/ReportsAnalytics';
 import { Forbidden403 } from './components/common/ErrorPages';
+
+// Public Corporate Website Components (Phase 15 & 17)
+import PublicNavbar from './components/public/PublicNavbar';
+import PublicFooter from './components/public/PublicFooter';
+import HomePage from './components/public/HomePage';
+import RegisterPage from './components/public/RegisterPage';
+import { AboutPage, CapabilitiesPage, ContactPage } from './components/public/PublicSubPages';
+
 import { getDashboardConfigForRole } from './config/dashboardConfig';
 import { getQuickActionsForRole } from './config/quickActionConfig';
 import { isTabAllowed } from './config/permissionMatrix';
 import Chart from 'react-apexcharts';
-import { Box, Repeat, Ticket, Wrench, CheckCircle, TrendingUp, Search, PlusCircle } from 'lucide-react';
+import { Box, Repeat, Ticket, Wrench, CheckCircle, TrendingUp, Search, PlusCircle, ArrowLeft, Lock, Shield, UserPlus, Clock, XCircle, AlertTriangle } from 'lucide-react';
 import './App.css';
 
 export default function App() {
@@ -23,9 +31,13 @@ export default function App() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [accountStatusError, setAccountStatusError] = useState<{ status: string; message: string } | null>(null);
   const [user, setUser] = useState<any>(null);
   const [activeTab, setActiveTab] = useState('dashboard');
   const [cmdOpen, setCmdOpen] = useState(false);
+
+  // Public Corporate Navigation State
+  const [publicView, setPublicView] = useState<'home' | 'about' | 'features' | 'contact' | 'login' | 'register'>('home');
 
   // Live Dashboard Stats State
   const [dashStats, setDashStats] = useState<any>({
@@ -41,14 +53,23 @@ export default function App() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setAccountStatusError(null);
     setLoading(true);
+
     try {
       const response = await api.post('/login', { email, password });
       const { access_token, user } = response.data;
       localStorage.setItem('token', access_token);
       setUser(user);
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Invalid credentials. Please try again.');
+      if (err.response?.status === 403 && err.response?.data?.status) {
+        setAccountStatusError({
+          status: err.response.data.status,
+          message: err.response.data.message
+        });
+      } else {
+        setError(err.response?.data?.message || 'Invalid credentials. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -62,6 +83,7 @@ export default function App() {
     } finally {
       localStorage.removeItem('token');
       setUser(null);
+      setPublicView('home');
     }
   };
 
@@ -82,7 +104,7 @@ export default function App() {
 
   const barChartOptions: any = {
     chart: { type: 'bar', toolbar: { show: false }, fontFamily: 'Inter, sans-serif' },
-    colors: ['#2563eb', '#f59e0b'],
+    colors: ['#f59e0b', '#ea580c'],
     plotOptions: { bar: { borderRadius: 4, columnWidth: '45%' } },
     dataLabels: { enabled: false },
     xaxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'] },
@@ -97,7 +119,7 @@ export default function App() {
   const donutChartOptions: any = {
     chart: { type: 'donut' },
     labels: dashStats.chart.labels.length ? dashStats.chart.labels : ['Laptops', 'Monitors'],
-    colors: ['#2563eb', '#10b981', '#f59e0b', '#6366f1'],
+    colors: ['#f59e0b', '#10b981', '#3b82f6', '#6366f1'],
     legend: { position: 'bottom' },
   };
 
@@ -113,49 +135,177 @@ export default function App() {
     }
   };
 
+  // ==========================================
+  // 1. PUBLIC WEBSITE, REGISTRATION & LOGIN (PHASE 15 & 17)
+  // ==========================================
   if (!user) {
-    return (
-      <div className="mirams-login-wrapper">
-        <div className="mirams-login-hero">
-          <div>
-            <div className="mirams-hero-badge">
-              <span className="mirams-hero-dot"></span>
-              MIRAMS Enterprise Portal
+    if (publicView === 'register') {
+      return (
+        <RegisterPage 
+          onBackToLogin={() => setPublicView('login')} 
+          onGoToHome={() => setPublicView('home')} 
+        />
+      );
+    }
+
+    if (publicView === 'login') {
+      return (
+        <div className="min-h-screen bg-slate-950 flex flex-col md:flex-row text-white font-sans max-w-full overflow-x-hidden">
+          
+          {/* Left Side: Manufacturing Hero Brand Side */}
+          <div className="relative md:w-1/2 min-h-[40vh] md:min-h-screen flex flex-col justify-between p-6 md:p-12 overflow-hidden border-b md:border-b-0 md:border-r border-slate-800/80">
+            <div className="absolute inset-0 z-0">
+              <img src="/hero-bg.jpg" alt="Manufacturing Floor" className="w-full h-full object-cover opacity-35 brightness-75 contrast-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+            </div>
+
+            <div className="relative z-10">
+              <button 
+                onClick={() => setPublicView('home')} 
+                className="px-4 py-2 rounded-xl bg-slate-950/80 border border-slate-700/80 text-slate-200 hover:text-amber-400 font-bold text-xs uppercase tracking-wider flex items-center gap-2 backdrop-blur-md transition shadow-lg"
+              >
+                <ArrowLeft className="w-4 h-4" /> Back to Corporate Portal
+              </button>
+            </div>
+
+            <div className="relative z-10 space-y-4 max-w-lg my-auto pt-8">
+              <div className="mb-2">
+                <img src="/logo.png" alt="MIRAMS Enterprise Logo" className="h-10 sm:h-12 w-auto object-contain" />
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-white leading-tight">
+                MIRAMS Enterprise Gateway
+              </h1>
+              <p className="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">
+                Authorized internal portal for electronics manufacturing asset control, helpdesk ticketing, and facility management.
+              </p>
+            </div>
+
+            <div className="relative z-10 text-[11px] text-slate-400 font-medium">
+              Electronics Division • MIRAMS Production Build v15.3
             </div>
           </div>
-          <div className="mirams-hero-content">
-            <h1>Manufacturing Internal Request & Asset Management System</h1>
-            <p>One centralized portal to request, report, track, and manage company assets and internal services efficiently.</p>
-          </div>
-          <div className="mirams-hero-footer">Internal Company Portal • Electronics Manufacturing Division</div>
-        </div>
 
-        <div className="mirams-login-form-side">
-          <div className="mirams-login-card">
-            <div className="mirams-logo-icon">M</div>
-            <h2>Sign in</h2>
-            <p>Enter your credentials to access your workspace.</p>
-            <form onSubmit={handleLogin}>
-              {error && <div className="mirams-error-alert">{error}</div>}
-              <div className="mirams-form-group">
-                <label className="mirams-form-label">Email Address</label>
-                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@mirams.com" className="mirams-input" />
+          {/* Right Side: Modern Login Card with Status Interceptor Alerts */}
+          <div className="md:w-1/2 flex items-center justify-center p-6 md:p-12 bg-slate-950">
+            <div className="max-w-md w-full p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl space-y-6">
+              
+              <div className="space-y-2 text-center md:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-[11px] font-bold uppercase tracking-wider">
+                  <Shield className="w-3.5 h-3.5" /> Secure Workspace
+                </div>
+                <h2 className="text-2xl font-black text-white">Sign In</h2>
+                <p className="text-xs text-slate-400">Enter your corporate credentials to access your workspace.</p>
               </div>
-              <div className="mirams-form-group">
-                <label className="mirams-form-label">Password</label>
-                <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="mirams-input" />
+
+              {/* Phase 17.3 Backend Account Status Alert Display */}
+              {accountStatusError && (
+                <div className={`p-4 rounded-2xl border flex gap-3 items-start animate-fadeIn ${
+                  accountStatusError.status === 'pending' ? 'bg-amber-500/10 border-amber-500/30 text-amber-300' :
+                  accountStatusError.status === 'rejected' ? 'bg-red-500/10 border-red-500/30 text-red-300' :
+                  'bg-orange-500/10 border-orange-500/30 text-orange-300'
+                }`}>
+                  {accountStatusError.status === 'pending' && <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />}
+                  {accountStatusError.status === 'rejected' && <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />}
+                  {accountStatusError.status === 'suspended' && <AlertTriangle className="w-5 h-5 text-orange-400 shrink-0 mt-0.5" />}
+                  
+                  <div className="space-y-1">
+                    <p className="text-xs font-bold uppercase tracking-wider">
+                      {accountStatusError.status === 'pending' ? 'Account Pending Approval' :
+                       accountStatusError.status === 'rejected' ? 'Registration Rejected' :
+                       'Account Suspended'}
+                    </p>
+                    <p className="text-xs leading-relaxed opacity-90">{accountStatusError.message}</p>
+                  </div>
+                </div>
+              )}
+
+              <form onSubmit={handleLogin} className="space-y-4">
+                {error && <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs text-center font-semibold">{error}</div>}
+                
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Corporate Email</label>
+                  <input 
+                    type="email" 
+                    required 
+                    value={email} 
+                    onChange={(e) => setEmail(e.target.value)} 
+                    placeholder="admin@mirams.com" 
+                    className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none transition" 
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+                  <input 
+                    type="password" 
+                    required 
+                    value={password} 
+                    onChange={(e) => setPassword(e.target.value)} 
+                    placeholder="••••••••" 
+                    className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none transition" 
+                  />
+                </div>
+
+                <button 
+                  type="submit" 
+                  disabled={loading} 
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-xs uppercase tracking-widest transition flex items-center justify-center gap-2 shadow-xl shadow-orange-500/20"
+                >
+                  <Lock className="w-3.5 h-3.5" /> {loading ? 'Authenticating...' : 'Sign In to Workspace'}
+                </button>
+              </form>
+
+              {/* Phase 17.5 Create Account Gateway Trigger */}
+              <div className="pt-2 text-center border-t border-slate-800/80">
+                <p className="text-xs text-slate-400">
+                  Don't have an enterprise account?{' '}
+                  <button 
+                    onClick={() => setPublicView('register')} 
+                    className="text-amber-400 font-bold hover:underline inline-flex items-center gap-1"
+                  >
+                    <UserPlus className="w-3.5 h-3.5" /> Create Account
+                  </button>
+                </p>
               </div>
-              <button type="submit" disabled={loading} className="mirams-btn-primary">
-                {loading ? 'Authenticating...' : 'Sign In to Portal'}
-              </button>
-            </form>
+
+            </div>
           </div>
+
         </div>
+      );
+    }
+
+    return (
+      <div className="bg-slate-950 min-h-screen text-slate-100 font-sans max-w-full overflow-x-hidden">
+        <PublicNavbar 
+          currentView={publicView} 
+          setCurrentView={(v: any) => setPublicView(v)} 
+          onGoToLogin={() => setPublicView('login')} 
+        />
+        
+        {publicView === 'home' && (
+          <HomePage 
+            onGoToLogin={() => setPublicView('login')} 
+            setCurrentView={(v: any) => setPublicView(v)} 
+          />
+        )}
+
+        {publicView === 'about' && <div className="pt-24 px-4 sm:px-6"><AboutPage onGoToLogin={() => setPublicView('login')} /></div>}
+        {publicView === 'features' && <div className="pt-24 px-4 sm:px-6"><CapabilitiesPage onGoToLogin={() => setPublicView('login')} /></div>}
+        {publicView === 'contact' && <div className="pt-24 px-4 sm:px-6"><ContactPage /></div>}
+
+        <PublicFooter 
+          setCurrentView={(v: any) => setPublicView(v)} 
+          onGoToLogin={() => setPublicView('login')} 
+        />
       </div>
     );
   }
 
-  // Route Permission Guard Check
+  // ==========================================
+  // 2. INTERNAL PORTAL (AUTHENTICATED WORKSPACE)
+  // ==========================================
   if (activeTab !== 'dashboard' && !isTabAllowed(userRole, activeTab)) {
     return (
       <MainLayout user={user} onLogout={handleLogout} activeTab={activeTab} setActiveTab={setActiveTab}>
@@ -171,45 +321,40 @@ export default function App() {
           <div className="mirams-dashboard-content space-y-6">
             
             {/* Header Search & Dynamic Role Quick Actions */}
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 backdrop-blur-md">
               <div 
-                className="flex items-center gap-3 text-slate-400 text-sm cursor-pointer w-full sm:w-auto" 
+                className="flex items-center gap-3 text-slate-400 text-sm cursor-pointer w-full sm:w-auto hover:text-slate-200 transition" 
                 onClick={() => setCmdOpen(true)}
               >
-                <Search className="w-4 h-4 text-blue-600" />
-                <span>Quick Search or Jump to Module...</span>
-                <kbd className="hidden sm:inline-block px-2 py-0.5 text-xs font-mono text-slate-500 bg-slate-100 border border-slate-200 rounded-md">
+                <Search className="w-4 h-4 text-amber-400 shrink-0" />
+                <span className="text-xs font-semibold truncate">Quick Search or Jump to Module...</span>
+                <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-950 border border-slate-800 rounded-md">
                   Ctrl + K
                 </kbd>
               </div>
 
               {/* Dynamic Quick Actions per Role */}
-              <div className="flex gap-2 w-full sm:w-auto justify-end">
+              <div className="flex flex-wrap gap-2 w-full sm:w-auto justify-end">
                 {roleQuickActions.map((qa) => (
                   <button 
                     key={qa.id}
                     onClick={() => setActiveTab(qa.tabTarget)} 
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 ${
-                      qa.variant === 'red' ? 'bg-red-50 text-red-600 hover:bg-red-100' :
-                      qa.variant === 'emerald' ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' :
-                      qa.variant === 'amber' ? 'bg-amber-50 text-amber-600 hover:bg-amber-100' :
-                      'bg-blue-50 text-blue-600 hover:bg-blue-100'
-                    }`}
+                    className="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 shadow-md"
                   >
-                    <PlusCircle className="w-3.5 h-3.5" /> {qa.label}
+                    <PlusCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" /> {qa.label}
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* DYNAMIC KPI Metric Cards (Configured per Role) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* DYNAMIC KPI Metric Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {roleDashConfig.kpiCards.map((card) => {
                 const metricVal = dashStats.metrics[card.metricKey] ?? 0;
                 return (
                   <div 
                     key={card.id} 
-                    className="mirams-card mirams-metric-card cursor-pointer hover:border-blue-300 transition" 
+                    className="mirams-card mirams-metric-card cursor-pointer hover:border-amber-500/50 transition" 
                     onClick={() => setActiveTab(card.targetTab)}
                   >
                     <div className="mirams-metric-info">
@@ -237,13 +382,31 @@ export default function App() {
                 {roleDashConfig.showBarChart && (
                   <div className="mirams-card">
                     <h3 className="mirams-card-title">{roleDashConfig.barChartTitle}</h3>
-                    <Chart options={barChartOptions} series={barChartSeries} type="bar" height={300} />
+                    <Chart 
+                      options={{
+                        ...barChartOptions,
+                        chart: { ...barChartOptions.chart, foreColor: '#94a3b8' },
+                        grid: { borderColor: '#1e293b' }
+                      }} 
+                      series={barChartSeries} 
+                      type="bar" 
+                      height={300} 
+                    />
                   </div>
                 )}
                 {roleDashConfig.showDonutChart && (
                   <div className="mirams-card">
                     <h3 className="mirams-card-title">{roleDashConfig.donutChartTitle}</h3>
-                    <Chart options={donutChartOptions} series={donutChartSeries} type="donut" height={300} />
+                    <Chart 
+                      options={{
+                        ...donutChartOptions,
+                        chart: { ...donutChartOptions.chart, foreColor: '#94a3b8' },
+                        stroke: { colors: ['#0f172a'] }
+                      }} 
+                      series={donutChartSeries} 
+                      type="donut" 
+                      height={300} 
+                    />
                   </div>
                 )}
               </div>

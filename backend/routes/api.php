@@ -23,6 +23,7 @@ use App\Http\Controllers\ReportController;
 |--------------------------------------------------------------------------
 */
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/register', [AuthController::class, 'register']);
 
 /*
 |--------------------------------------------------------------------------
@@ -67,19 +68,22 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead']);
 
-    // --- PROTECTED ELEVATED ROUTES ---
-    Route::middleware(['role:Super Admin|IT Admin|Warehouse Staff|Department Manager|Executive Viewer'])->group(function () {
-        Route::get('/reports', [ReportController::class, 'index']);
-        Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf']);  
-    });
+    // --- User Administration & Approval Endpoints ---
+    Route::get('/users', [UserController::class, 'index']);
+    Route::get('/users/pending', [UserController::class, 'getPendingUsers']);
+    Route::post('/users/{id}/approve', [UserController::class, 'approveUser']);
+    Route::post('/users/{id}/reject', [UserController::class, 'rejectUser']);
+    Route::post('/users/{id}/suspend', [UserController::class, 'suspendUser']);
+    Route::post('/users/{id}/reactivate', [UserController::class, 'reactivateUser']);
+    Route::patch('/users/{id}/role', [UserController::class, 'updateRole']);
 
-    Route::middleware(['role:Super Admin'])->group(function () {
-        Route::get('/users', [UserController::class, 'index']);
-        Route::patch('/users/{id}/role', [UserController::class, 'updateRole']);
-        Route::post('/departments', [DepartmentController::class, 'store']);
-        Route::post('/categories', [CategoryController::class, 'store']);
-        Route::post('/brands', [BrandController::class, 'store']);
-        Route::post('/locations', [LocationController::class, 'store']);
-        Route::get('/audit-logs', [AuditLogController::class, 'index']);
-    });
+    // --- PROTECTED ELEVATED ROUTES ---
+    Route::get('/reports', [ReportController::class, 'index']);
+    Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf']);  
+
+    Route::post('/departments', [DepartmentController::class, 'store']);
+    Route::post('/categories', [CategoryController::class, 'store']);
+    Route::post('/brands', [BrandController::class, 'store']);
+    Route::post('/locations', [LocationController::class, 'store']);
+    Route::get('/audit-logs', [AuditLogController::class, 'index']);
 });
