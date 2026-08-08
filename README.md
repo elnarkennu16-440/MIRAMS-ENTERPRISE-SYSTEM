@@ -2,7 +2,7 @@
 
 MIRAMS is a full-stack, role-aware enterprise web application built for electronics manufacturing environments. It integrates hardware lifecycle tracking, IT helpdesk ticketing, equipment maintenance schedules, and department supply requisitions into a unified digital workspace with Spatie Role-Based Access Control (RBAC).
 
----<img width="954" height="481" alt="image" src="https://github.com/user-attachments/assets/3de4a1fa-6300-4346-811a-72cbd5b49444" />
+<img width="954" height="481" alt="image" src="https://github.com/user-attachments/assets/3de4a1fa-6300-4346-811a-72cbd5b49444" />
 
 
 # Key Features
