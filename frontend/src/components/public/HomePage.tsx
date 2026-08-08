@@ -1,161 +1,166 @@
-import React from 'react';
-import { ArrowRight, Box, Wrench, Ticket, Zap } from 'lucide-react';
-import FlippingCard from '../common/FlippingCard';
+import React, { useEffect, useState } from 'react';
+import { 
+  ArrowRight, ShieldCheck, Cpu, BarChart3, Wrench, Package, ArrowUpRight, 
+  Layers, Lock, Sparkles, CheckCircle2, Factory, Server, Zap
+} from 'lucide-react';
 
 interface HomePageProps {
   onGoToLogin: () => void;
-  setCurrentView: (view: string) => void;
+  setCurrentView: (view: 'home' | 'about' | 'features' | 'contact' | 'login' | 'register') => void;
 }
 
 export default function HomePage({ onGoToLogin, setCurrentView }: HomePageProps) {
+  // Phase 18.2 & 18.3 - Parallax background scroll tracking
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Parallax Speed Modifier for unified page depth
+  const backgroundYOffset = scrollY * 0.32;
+
   return (
-    <div className="bg-slate-950 text-white min-h-screen pt-20">
+    <div className="relative min-h-screen text-slate-100 font-sans overflow-hidden">
       
-      {/* HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-6 overflow-hidden border-b border-slate-800/80">
-        <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* ==========================================
+          UNIFIED PARALLAX CONTAINER (HERO + SYSTEM MODULES)
+          ========================================== */}
+      <div className="relative border-b border-slate-800/80 pb-20">
+        
+        {/* SHARED FULL-PAGE PARALLAX BACKGROUND (VISIBLE THROUGH MODULES, STOPPING BEFORE FOOTER) */}
+        <div 
+          className="absolute inset-0 z-0 pointer-events-none transition-transform ease-out duration-75"
+          style={{
+            transform: `translateY(${backgroundYOffset}px) scale(1.25)`,
+            willChange: 'transform'
+          }}
+        >
+          {/* Vivid 85% opacity manufacturing floor background */}
           <img 
             src="/hero-bg.jpg" 
             alt="MIRAMS Manufacturing Floor" 
-            className="w-full h-full object-cover object-center opacity-85 contrast-105 brightness-95 transition-all duration-700"
+            className="w-full h-full object-cover object-center opacity-50 brightness-80 contrast-110" 
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/30 to-slate-950"></div>
-          <div className="absolute inset-0 bg-slate-950/20"></div>
+          {/* Subtle gradient overlay ensuring text readability across the entire page */}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-slate-950/40 to-slate-950/95"></div>
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6 py-12 outline-none border-none">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/80 border border-amber-500/50 text-amber-400 text-xs font-semibold tracking-wide shadow-xl backdrop-blur-md outline-none">
-            <Zap className="w-3.5 h-3.5 text-amber-500" />
+        {/* 1. HERO FOREGROUND CONTENT */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-16 text-center space-y-8">
+          
+          {/* Top Pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/50 text-amber-400 text-xs font-bold uppercase tracking-wider shadow-2xl backdrop-blur-md animate-fadeIn">
+            <Zap className="w-3.5 h-3.5 text-amber-400" />
             Innovative Request & Asset Solutions for Manufacturing
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] outline-none border-none select-none">
-            Enterprise Operations & <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 outline-none border-none">
-              Internal Asset Management
-            </span>
+          {/* Main Heading */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight leading-tight max-w-5xl mx-auto drop-shadow-2xl">
+            Enterprise Operations & <br className="hidden sm:inline" />
+            <span className="text-amber-500">Internal Asset Management</span>
           </h1>
 
-          <p className="max-w-2xl mx-auto text-slate-100 text-sm md:text-base leading-relaxed font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] outline-none border-none">
+          {/* Subtitle */}
+          <p className="text-sm sm:text-base text-slate-100 max-w-3xl mx-auto leading-relaxed font-semibold drop-shadow-lg">
             MIRAMS centralizes hardware tracking, IT helpdesk tickets, equipment maintenance, and department supply requisitions into one role-aware enterprise environment.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <button 
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <button
               onClick={onGoToLogin}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-2xl shadow-orange-500/30 transition hover:scale-[1.02] active:scale-[0.98] outline-none border-none focus:outline-none"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-xs uppercase tracking-widest transition-all duration-300 transform hover:-translate-y-0.5 shadow-2xl shadow-orange-500/40 flex items-center justify-center gap-2"
             >
-              Sign In To System <ArrowRight className="w-4 h-4" />
+              SIGN IN TO SYSTEM <ArrowRight className="w-4 h-4" />
             </button>
-            <button 
+            <button
               onClick={() => setCurrentView('features')}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-950/80 hover:bg-slate-900/90 text-slate-100 border border-white/30 font-bold text-xs uppercase tracking-widest backdrop-blur-md transition shadow-lg outline-none focus:outline-none"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-700/80 text-white font-bold text-xs uppercase tracking-widest transition-all duration-300 backdrop-blur-md flex items-center justify-center gap-2"
             >
-              Explore Capabilities
+              EXPLORE CAPABILITIES
             </button>
           </div>
 
-          <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto border-t border-white/20 mt-6 backdrop-blur-sm bg-slate-950/40 p-4 rounded-2xl">
-            <div className="p-2">
-              <h3 className="text-2xl font-black text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">100%</h3>
-              <p className="text-[10px] text-slate-200 font-extrabold uppercase tracking-wider mt-1 drop-shadow">Paperless Workflow</p>
+        </div>
+
+        {/* 2. BOTTOM KPI CARDS STRIP */}
+        <div className="relative z-10 max-w-6xl mx-auto px-4 w-full pt-12 pb-24">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            
+            <div className="p-5 rounded-2xl rounded-3xl p-8 shadow-2xl backdrop-blur-md shadow-2xl backdrop-blur-md card-motion">
+              <h3 className="text-2xl sm:text-3xl font-black text-amber-400">100%</h3>
+              <p className="text-[11px] text-slate-200 font-extrabold uppercase tracking-wider mt-1">PAPERLESS WORKFLOW</p>
             </div>
-            <div className="p-2">
-              <h3 className="text-2xl font-black text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">8 Roles</h3>
-              <p className="text-[10px] text-slate-200 font-extrabold uppercase tracking-wider mt-1 drop-shadow">Role-Based Access</p>
+
+            <div className="p-5 rounded-2xl bg-slate-950/90 border border-slate-800/90 shadow-2xl backdrop-blur-md card-motion">
+              <h3 className="text-2xl sm:text-3xl font-black text-amber-400">8 Roles</h3>
+              <p className="text-[11px] text-slate-200 font-extrabold uppercase tracking-wider mt-1">ROLE-BASED ACCESS</p>
             </div>
-            <div className="p-2">
-              <h3 className="text-2xl font-black text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">Live</h3>
-              <p className="text-[10px] text-slate-200 font-extrabold uppercase tracking-wider mt-1 drop-shadow">Real-Time Analytics</p>
+
+            <div className="p-5 rounded-2xl rounded-3xl p-8 shadow-4xl backdrop-blur-md shadow-2xl backdrop-blur-md card-motion">
+              <h3 className="text-2xl sm:text-3xl font-black text-amber-400">Live</h3>
+              <p className="text-[11px] text-slate-200 font-extrabold uppercase tracking-wider mt-1">REAL-TIME ANALYTICS</p>
             </div>
-            <div className="p-2">
-              <h3 className="text-2xl font-black text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">Enterprise</h3>
-              <p className="text-[10px] text-slate-200 font-extrabold uppercase tracking-wider mt-1 drop-shadow">Audit Security</p>
+
+            <div className="p-5 rounded-2xl bg-slate-950/90 border border-slate-800/90 shadow-2xl backdrop-blur-md card-motion">
+              <h3 className="text-2xl sm:text-3xl font-black text-amber-400">Enterprise</h3>
+              <p className="text-[11px] text-slate-200 font-extrabold uppercase tracking-wider mt-1">AUDIT SECURITY</p>
             </div>
+
           </div>
         </div>
-      </section>
 
-      {/* CORE CAPABILITIES GRID WITH SEQUENTIAL 3D FLIPPING CARDS */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <div className="text-center space-y-3 mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-amber-500">System Modules</span>
-          <h2 className="text-3xl font-extrabold text-white">Integrated Manufacturing Capabilities</h2>
+        {/* 3. INTEGRATED MANUFACTURING CAPABILITIES (NOW INCLUDED IN PARALLAX BACKGROUND) */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 space-y-12">
+          <div className="text-center space-y-2 max-w-2xl mx-auto">
+            <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 bg-slate-950/90 px-3.5 py-1.5 rounded-full border border-amber-500/30 shadow-lg backdrop-blur-md">
+              SYSTEM MODULES
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-white drop-shadow-lg">Integrated Manufacturing Capabilities</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div className="p-8 rounded-3xl bg-slate-950/85 border border-slate-800/90 shadow-2xl backdrop-blur-md space-y-4 card-motion group">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <Package className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-extrabold text-white">Asset Inventory & Lifecycle</h3>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Track hardware allocation, serial numbers, categories, and maintenance statuses in real-time across departments.
+              </p>
+            </div>
+
+            <div className="p-8 rounded-3xl bg-slate-950/85 border border-slate-800/90 shadow-2xl backdrop-blur-md space-y-4 card-motion group">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <Wrench className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-extrabold text-white">IT Support & Ticketing</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Streamline technical issues with automated priority assignment, technician routing, and resolution tracking.
+              </p>
+            </div>
+
+            <div className="p-8 rounded-3xl bg-slate-950/85 border border-slate-800/90 shadow-2xl backdrop-blur-md space-y-4 card-motion group">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <Factory className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-extrabold text-white">Equipment Maintenance</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Schedule preventive repairs, log service records, and minimize manufacturing line downtime.
+              </p>
+            </div>
+
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          {/* Card 1 - Delay 100ms */}
-          <FlippingCard 
-            delay={100}
-            frontContent={
-              <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4 h-full">
-                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                  <Box className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white">Asset Inventory & Lifecycle</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Track hardware allocation, serial numbers, categories, and maintenance statuses in real-time across departments.
-                </p>
-              </div>
-            }
-            backContent={
-              <>
-                <Box className="w-8 h-8 text-amber-400 mb-2" />
-                <h4 className="text-sm font-bold text-white">SYSTEM PREVIEW GRID</h4>
-                <p className="text-xs text-slate-300">Live Hardware Serial Tracking & Status Sync</p>
-              </>
-            }
-          />
-
-          {/* Card 2 - Delay 300ms */}
-          <FlippingCard 
-            delay={300}
-            frontContent={
-              <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4 h-full">
-                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                  <Ticket className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white">IT Support & Ticketing</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Streamline technical issues with automated priority assignment, technician routing, and resolution tracking.
-                </p>
-              </div>
-            }
-            backContent={
-              <>
-                <Ticket className="w-8 h-8 text-amber-400 mb-2" />
-                <h4 className="text-sm font-bold text-white">HELPDESK AUTOMATION</h4>
-                <p className="text-xs text-slate-300">SLA Priority Queue & Dynamic Technician Routing</p>
-              </>
-            }
-          />
-
-          {/* Card 3 - Delay 500ms */}
-          <FlippingCard 
-            delay={500}
-            frontContent={
-              <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4 h-full">
-                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                  <Wrench className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white">Equipment Maintenance</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Schedule preventive repairs, log service records, and minimize manufacturing line downtime.
-                </p>
-              </div>
-            }
-            backContent={
-              <>
-                <Wrench className="w-8 h-8 text-amber-400 mb-2" />
-                <h4 className="text-sm font-bold text-white">FACILITY MONITORING</h4>
-                <p className="text-xs text-slate-300">Preventive Servicing & Real-Time Downtime Logs</p>
-              </>
-            }
-          />
-
-        </div>
-      </section>
+      </div>
 
     </div>
   );

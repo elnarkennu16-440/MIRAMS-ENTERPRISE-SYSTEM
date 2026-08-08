@@ -1,3 +1,76 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ==========================================
+   PHASE 18: SMOOTH MOTION & PARALLAX ENGINE
+   ========================================== */
+
+html {
+  scroll-behavior: smooth !important;
+}
+
+/* Micro-Interactions for Buttons & Interactive Elevators */
+.btn-motion {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.2s ease, 
+              border-color 0.2s ease;
+}
+
+.btn-motion:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.25);
+}
+
+.btn-motion:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Smooth Card Elevation Hover */
+.card-motion {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s ease, 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-motion:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6), 0 0 15px rgba(245, 158, 11, 0.1);
+}
+
+/* Refined Flipping Card Engine (Phase 18.10 Fix) */
+.flip-card-perspective {
+  perspective: 1200px;
+}
+
+.flip-card-inner {
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Accessibility: Respect Reduced Motion Settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .btn-motion, .card-motion, .flip-card-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+}

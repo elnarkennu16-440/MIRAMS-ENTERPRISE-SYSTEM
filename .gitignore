@@ -1,0 +1,5 @@
+# Root ignore rules
+.DS_Store
+.vscode/
+.idea/
+*.log

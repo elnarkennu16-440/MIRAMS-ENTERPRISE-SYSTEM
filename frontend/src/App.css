@@ -7,8 +7,8 @@
    1. CUSTOM DARK THEME SCROLLBARS
    ------------------------------------------ */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -18,7 +18,7 @@
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
   border-radius: 9999px;
-  border: 2px solid #020617;
+  border: 1px solid #020617;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -31,7 +31,7 @@
 }
 
 /* ------------------------------------------
-   2. ROOT & BASE CONTAINERS
+   2. ROOT & BASE CONTAINERS (PHASE 19 COMPACT DENSITY SCALE)
    ------------------------------------------ */
 :root {
   --mirams-bg: #020617;
@@ -47,7 +47,7 @@
   --mirams-warning: #f59e0b;
   --mirams-success: #10b981;
   --mirams-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  --mirams-radius: 1.25rem;
+  --mirams-radius: 1rem;
 }
 
 html, body, #root, .mirams-container {
@@ -91,11 +91,11 @@ thead, tr.bg-slate-50, tr.bg-gray-50 {
 
 th {
   color: #fbbf24 !important;
-  font-size: 0.725rem !important;
+  font-size: 0.675rem !important;
   font-weight: 800 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.05em !important;
-  padding: 0.75rem 0.5rem !important;
+  padding: 0.5rem 0.4rem !important;
   white-space: nowrap !important;
 }
 
@@ -110,24 +110,24 @@ tbody tr:hover {
 
 td {
   color: #e2e8f0 !important;
-  padding: 0.75rem 0.5rem !important;
-  font-size: 0.825rem !important;
+  padding: 0.5rem 0.4rem !important;
+  font-size: 0.775rem !important;
   white-space: nowrap !important;
 }
 
 @media (max-width: 640px) {
   th {
-    font-size: 0.65rem !important;
-    padding: 0.5rem 0.35rem !important;
+    font-size: 0.6rem !important;
+    padding: 0.4rem 0.25rem !important;
   }
   td {
-    font-size: 0.75rem !important;
-    padding: 0.5rem 0.35rem !important;
+    font-size: 0.7rem !important;
+    padding: 0.4rem 0.25rem !important;
   }
 }
 
 /* ------------------------------------------
-   4. CARDS & MODULES
+   4. CARDS & MODULES (COMPACT 80% DENSITY)
    ------------------------------------------ */
 .bg-white, 
 .mirams-card, 
@@ -136,8 +136,8 @@ td {
   border-color: rgba(255, 255, 255, 0.08) !important;
   color: #f8fafc !important;
   backdrop-filter: blur(8px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4) !important;
-  border-radius: 1.25rem !important;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 1rem !important;
 }
 
 .mirams-card:hover {
@@ -151,7 +151,7 @@ input, select, textarea, .mirams-input {
   background-color: #020617 !important;
   border: 1px solid #1e293b !important;
   color: #ffffff !important;
-  border-radius: 0.75rem !important;
+  border-radius: 0.625rem !important;
   max-width: 100%;
 }
 
@@ -161,7 +161,7 @@ input::placeholder, textarea::placeholder {
 
 input:focus, select:focus, textarea:focus {
   border-color: #f59e0b !important;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2) !important;
   outline: none !important;
 }
 
@@ -181,7 +181,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* ------------------------------------------
-   7. STATUS BADGES (SPECIFIC SELECTORS - NO ACCIDENTAL TEXT BORDERS)
+   7. STATUS BADGES
    ------------------------------------------ */
 .mirams-badge-success {
   background-color: rgba(16, 185, 129, 0.15) !important;
@@ -215,7 +215,7 @@ input:focus, select:focus, textarea:focus {
   color: #020617 !important;
   font-weight: 800 !important;
   border: none !important;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25) !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2) !important;
 }
 
 .btn-primary:hover {
@@ -232,7 +232,6 @@ div[role="dialog"], div[class*="modal"] {
   margin: 1rem auto !important;
 }
 
-/* Permanent Reset for Outlines on Text Elements */
 h1, h2, h3, h4, h5, h6, span, p, a, div, label, button {
   outline: none !important;
   box-shadow: none !important;
@@ -244,103 +243,197 @@ h1, h2, h3, h4, h5, h6, span, p, a, div, label, button {
 }
 
 /* ------------------------------------------
-   9. DASHBOARD SPECIFIC & CHARTS
+   9. DASHBOARD SPECIFIC & CHARTS (80% VISUAL DENSITY)
    ------------------------------------------ */
 .apexcharts-text { fill: #94a3b8 !important; }
-.apexcharts-legend-text { color: #cbd5e1 !important; }
+.apexcharts-legend-text { color: #cbd5e1 !important; font-size: 0.7rem !important; }
 .apexcharts-tooltip { background: #020617 !important; border: 1px solid #334155 !important; color: #ffffff !important; }
 
-.mirams-dashboard-content { display: flex; flex-direction: column; gap: 1.5rem; animation: fadeIn 0.3s ease-in-out; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.mirams-container {
+  padding: 0.875rem 1rem !important;
+  max-width: 100%;
+}
 
-.mirams-metric-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-@media (min-width: 768px) { .mirams-metric-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1280px) { .mirams-metric-grid { grid-template-columns: repeat(4, 1fr); } }
+.mirams-dashboard-content { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1rem !important; 
+  animation: fadeIn 0.3s ease-in-out; 
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-.mirams-metric-card { display: flex; align-items: center; justify-content: space-between; }
-.mirams-metric-info p { font-size: 0.7rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; margin: 0; }
-.mirams-metric-info h4 { font-size: 1.85rem; font-weight: 900; color: #ffffff; margin: 0.25rem 0; }
-.mirams-metric-badge { font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.5rem; border-radius: 9999px; margin-top: 0.35rem; }
-.mirams-icon-wrapper { width: 3.25rem; height: 3.25rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; }
+.mirams-metric-grid { display: grid; grid-template-columns: 1fr; gap: 0.875rem; }
+@media (min-width: 640px) { .mirams-metric-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .mirams-metric-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.mirams-metric-card { 
+  padding: 0.75rem 0.875rem !important; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+}
+
+.mirams-metric-info p { 
+  font-size: 0.625rem !important; 
+  font-weight: 800 !important; 
+  color: #94a3b8; 
+  text-transform: uppercase; 
+  letter-spacing: 0.05em; 
+  margin: 0; 
+}
+
+.mirams-metric-info h4 { 
+  font-size: 1.45rem !important; 
+  font-weight: 900 !important; 
+  color: #ffffff; 
+  margin: 0.15rem 0; 
+  line-height: 1.1; 
+}
+
+.mirams-metric-badge { 
+  font-size: 0.625rem !important; 
+  font-weight: 700; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.2rem; 
+  padding: 0.1rem 0.4rem !important; 
+  border-radius: 9999px; 
+  margin-top: 0.25rem; 
+}
+
+.mirams-icon-wrapper { 
+  width: 2.5rem !important; 
+  height: 2.5rem !important; 
+  border-radius: 0.75rem !important; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+.mirams-icon-wrapper svg {
+  width: 1.2rem !important;
+  height: 1.2rem !important;
+}
+
 .mirams-icon-blue { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
 
-.mirams-charts-row { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-@media (min-width: 1024px) { .mirams-charts-row { grid-template-columns: 2fr 1fr; } }
-.mirams-card-title { font-size: 0.95rem; font-weight: 800; color: #ffffff; margin-bottom: 1.25rem; letter-spacing: 0.025em; }
+.mirams-charts-row { display: grid; grid-template-columns: 1fr; gap: 1rem !important; }
+@media (min-width: 1024px) { .mirams-charts-row { grid-template-columns: 1.6fr 1fr; } }
+.mirams-card-title { font-size: 0.825rem !important; font-weight: 800; color: #ffffff; margin-bottom: 0.75rem !important; letter-spacing: 0.025em; }
 
 @media (max-width: 768px) { .mirams-charts-row { grid-template-columns: 1fr !important; } }
 
 /* ==========================================
-   PHASE 17: SEQUENTIAL 3D FLIP CARD ENGINE (60 FPS GPU-ACCELERATED)
+   PHASE 19: COLLAPSIBLE SIDEBAR TRANSITION ENGINE
    ========================================== */
-
-/* Perspective Wrapper */
-.mirams-flip-perspective {
-  perspective: 1000px;
-  will-change: transform;
+.sidebar-transition {
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 3D Entry Animation (Cascade Staggered Flip) */
-@keyframes miramsCascadeFlip {
-  0% {
-    opacity: 0;
-    transform: rotateY(-90deg) scale(0.92);
-  }
-  60% {
-    transform: rotateY(10deg) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: rotateY(0deg) scale(1);
-  }
+.content-transition {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.2);
+  border-radius: 4px;
 }
 
 /* ==========================================
-   PHASE 17: TRUE 3D SEQUENTIAL CARD FLIP ENGINE
+   PHASE 17 & 18: FLIP CARDS & PARALLAX MOTION ENGINE
    ========================================== */
-
-/* 3D Perspective Wrapper */
 .flip-card-perspective {
   perspective: 1200px;
 }
 
-/* Inner 3D Container */
-.flip-card-inner-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.flip-card-inner {
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
   transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
 }
 
-/* Flipped State (180 deg Y Rotation) */
-.flip-card-inner-wrapper.is-flipped {
+.flip-card-inner.is-flipped {
   transform: rotateY(180deg);
 }
 
-/* Front and Back Face Panels */
-.flip-card-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.flip-card-front,
+.flip-card-back {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 1rem;
-  transform: translateZ(0); /* GPU acceleration */
 }
 
-/* Front Face */
-.flip-card-front {
-  z-index: 2;
-  transform: rotateY(0deg);
-}
-
-/* Back Face */
 .flip-card-back {
   transform: rotateY(180deg);
   background: rgba(15, 23, 42, 0.95);
   border: 1px solid rgba(245, 158, 11, 0.5);
   box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.25);
+}
+
+.btn-motion {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.2s ease, 
+              border-color 0.2s ease;
+}
+
+.btn-motion:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.25);
+}
+
+.btn-motion:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.card-motion {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s ease, 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-motion:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.6), 0 0 12px rgba(245, 158, 11, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .btn-motion, .card-motion, .flip-card-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================
+   PHASE 19: GPU-ACCELERATED SMOOTH SIDEBAR ANIMATION
+   ========================================== */
+
+/* Hardware Accelerated Smooth Transition */
+.sidebar-transition {
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              padding 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: width, padding;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.content-transition {
+  transition: margin-left 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: margin-left;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Prevent text wrap glitch during smooth expansion */
+.sidebar-text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.25s ease-in-out;
 }

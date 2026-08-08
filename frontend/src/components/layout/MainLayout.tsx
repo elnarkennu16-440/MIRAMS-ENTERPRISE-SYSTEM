@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import BrandLogo from '../common/BrandLogo';
 import * as SidebarModule from '../../config/sidebarConfig';
-import { LogOut, Bell, Menu, X, ChevronRight } from 'lucide-react';
+import { 
+  LogOut, Bell, Menu, X, ChevronRight, PanelLeftClose, PanelLeftOpen,
+  LayoutDashboard, Box, Repeat, Ticket, Wrench, Package, FileText, Users, Database, ShieldCheck
+} from 'lucide-react';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -60,6 +63,15 @@ export default function MainLayout({ children, user, onLogout, activeTab, setAct
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
 
+  // Persistent Desktop Sidebar Collapsed State
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    return localStorage.getItem('mirams_sidebar_collapsed') === 'true';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('mirams_sidebar_collapsed', String(collapsed));
+  }, [collapsed]);
+
   const userRole = user?.roles?.[0]?.name || user?.roles?.[0] || 'Super Admin';
 
   const getSidebarItems = (): any[] => {
@@ -88,6 +100,22 @@ export default function MainLayout({ children, user, onLogout, activeTab, setAct
 
   const sidebarItems = getSidebarItems();
 
+  // Helper Function for Rendered Lucide Icons per Navigation Bar Tab
+  const renderNavIcon = (tabKey: string) => {
+    switch (tabKey) {
+      case 'dashboard': return <LayoutDashboard className="w-4 h-4 shrink-0" />;
+      case 'assets': return <Box className="w-4 h-4 shrink-0" />;
+      case 'borrowing': return <Repeat className="w-4 h-4 shrink-0" />;
+      case 'ticketing': return <Ticket className="w-4 h-4 shrink-0" />;
+      case 'maintenance': return <Wrench className="w-4 h-4 shrink-0" />;
+      case 'supplies': return <Package className="w-4 h-4 shrink-0" />;
+      case 'reports': return <FileText className="w-4 h-4 shrink-0" />;
+      case 'users': return <Users className="w-4 h-4 shrink-0" />;
+      case 'departments': return <Database className="w-4 h-4 shrink-0" />;
+      default: return <LayoutDashboard className="w-4 h-4 shrink-0" />;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col font-sans text-slate-100 max-w-full overflow-x-hidden">
       
@@ -109,28 +137,53 @@ export default function MainLayout({ children, user, onLogout, activeTab, setAct
           />
         )}
 
-        {/* Desktop & Mobile Responsive Sidebar */}
+        {/* Desktop & Mobile Responsive Collapsible Sidebar */}
         <aside className={`
-          fixed inset-y-0 left-0 z-50 w-64 bg-slate-950 text-slate-300 flex flex-col justify-between border-r border-slate-800/80 transition-transform duration-300 lg:static lg:translate-x-0
+          fixed inset-y-0 left-0 z-50 bg-slate-950 text-slate-300 flex flex-col justify-between border-r border-slate-800/80 transition-all duration-300 lg:static lg:translate-x-0
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+          ${collapsed ? 'lg:w-20' : 'lg:w-64'}
         `}>
-          <div>
-            {/* Sidebar Brand Header */}
-            <div className="p-6 border-b border-slate-800/80 flex items-center justify-between">
-              <BrandLogo imgClassName="h-8 w-auto" />
+          <div className="flex-1 flex flex-col min-h-0">
+            
+            {/* 1. Sidebar Brand Header with Collapse Toggle */}
+            <div className={`p-4 border-b border-slate-800/80 flex items-center ${collapsed ? 'lg:justify-center' : 'justify-between'}`}>
+              {!collapsed ? (
+                <BrandLogo imgClassName="h-7 w-auto" />
+              ) : (
+                <div className="hidden lg:flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900 border border-amber-500/30 shadow-md" title="MIRAMS Enterprise">
+                  <img src="/logo.png" alt="MIRAMS" className="h-5 w-auto object-contain" />
+                </div>
+              )}
+
+              {/* Desktop Toggle Button */}
+              <button
+                onClick={() => setCollapsed(!collapsed)}
+                className="hidden lg:flex p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-amber-400 hover:border-amber-500/30 transition shrink-0"
+                title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+              >
+                {collapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+              </button>
             </div>
 
-            {/* Authenticated User Role Badge */}
-            <div className="p-4 mx-4 mt-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-inner">
-              <p className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Logged In As</p>
-              <p className="text-sm font-bold text-white truncate">{user?.name || 'System Administrator'}</p>
-              <span className="inline-block px-2.5 py-0.5 mt-1 rounded-md bg-amber-500/10 text-amber-400 text-[10px] font-extrabold border border-amber-500/20">
-                {userRole}
-              </span>
-            </div>
+            {/* 2. Authenticated User Badge (Expanded Text vs Collapsed Shield Icon) */}
+            {!collapsed ? (
+              <div className="p-3.5 mx-3 mt-3 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-inner">
+                <p className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Logged In As</p>
+                <p className="text-xs font-bold text-white truncate">{user?.name || 'System Administrator'}</p>
+                <span className="inline-block px-2 py-0.5 mt-1 rounded-md bg-amber-500/10 text-amber-400 text-[10px] font-extrabold border border-amber-500/20">
+                  {userRole}
+                </span>
+              </div>
+            ) : (
+              <div className="hidden lg:flex my-3 justify-center" title={`${user?.name || 'System Administrator'} (${userRole})`}>
+                <div className="w-9 h-9 rounded-xl bg-slate-900 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-md">
+                  <ShieldCheck className="w-4 h-4 text-amber-400" />
+                </div>
+              </div>
+            )}
 
-            {/* Dynamic Role Navigation Links */}
-            <nav className="p-4 space-y-1.5 overflow-y-auto max-h-[calc(100vh-260px)]">
+            {/* 3. Dynamic Role Navigation Links (Real Lucide Icons for Collapsed & Expanded States) */}
+            <nav className="p-3 space-y-1.5 overflow-y-auto max-h-[calc(100vh-250px)] custom-sidebar-scroll">
               {sidebarItems.map((item: any) => {
                 const isActive = activeTab === item.tabKey;
                 return (
@@ -140,15 +193,19 @@ export default function MainLayout({ children, user, onLogout, activeTab, setAct
                       setActiveTab(item.tabKey);
                       setSidebarOpen(false);
                     }}
+                    title={collapsed ? item.label : undefined}
                     className={`
-                      w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition
+                      w-full flex items-center ${collapsed ? 'lg:justify-center px-0' : 'justify-between px-3'} py-2.5 rounded-xl text-xs font-bold transition group
                       ${isActive ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 shadow-lg shadow-orange-500/20 font-black' : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'}
                     `}
                   >
                     <div className="flex items-center gap-3">
-                      <span>{item.label}</span>
+                      <span className={isActive ? 'text-slate-950' : 'text-amber-400/80 group-hover:text-amber-400'}>
+                        {renderNavIcon(item.tabKey)}
+                      </span>
+                      {!collapsed && <span>{item.label}</span>}
                     </div>
-                    {isActive && <ChevronRight className="w-3.5 h-3.5 text-slate-950" />}
+                    {!collapsed && isActive && <ChevronRight className="w-3.5 h-3.5 text-slate-950" />}
                   </button>
                 );
               })}
@@ -156,21 +213,23 @@ export default function MainLayout({ children, user, onLogout, activeTab, setAct
           </div>
 
           {/* Logout Action Footer */}
-          <div className="p-4 border-t border-slate-800/80">
+          <div className="p-3 border-t border-slate-800/80">
             <button
               onClick={onLogout}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-red-500/10 text-slate-400 hover:text-red-400 font-bold text-xs transition flex items-center gap-2 border border-slate-800 hover:border-red-500/20"
+              title={collapsed ? "Sign Out Workspace" : undefined}
+              className={`w-full ${collapsed ? 'lg:justify-center px-0' : 'px-3.5'} py-2.5 rounded-xl bg-slate-900 hover:bg-red-500/10 text-slate-400 hover:text-red-400 font-bold text-xs transition flex items-center gap-2 border border-slate-800 hover:border-red-500/20`}
             >
-              <LogOut className="w-4 h-4" /> Sign Out Workspace
+              <LogOut className="w-4 h-4 shrink-0" />
+              {!collapsed && <span>Sign Out Workspace</span>}
             </button>
           </div>
         </aside>
 
-        {/* Main Content Workspace Container (Responsive & Overflow Controlled) */}
+        {/* Main Content Workspace Container */}
         <main className="flex-1 flex flex-col min-w-0 bg-slate-950 max-w-full overflow-x-hidden">
           
           {/* Top Bar Header */}
-          <header className="bg-slate-900/90 border-b border-slate-800/80 px-4 sm:px-6 py-4 flex items-center justify-between sticky top-0 z-30 backdrop-blur-md">
+          <header className="bg-slate-900/90 border-b border-slate-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-30 backdrop-blur-md">
             <div className="flex items-center gap-3 min-w-0">
               <h1 className="text-base sm:text-lg font-black text-white capitalize tracking-wide truncate">
                 {activeTab === 'dashboard' ? 'Dashboard Workspace' : activeTab.replace('-', ' ')}
@@ -188,8 +247,8 @@ export default function MainLayout({ children, user, onLogout, activeTab, setAct
             </div>
           </header>
 
-          {/* Dynamic Module Workspace with Responsive Mobile Padding */}
-          <div className="p-3 sm:p-6 flex-1 bg-slate-950 max-w-full overflow-x-hidden">
+          {/* Dynamic Module Workspace */}
+          <div className="p-3 sm:p-5 flex-1 bg-slate-950 max-w-full overflow-x-hidden">
             {children}
           </div>
 

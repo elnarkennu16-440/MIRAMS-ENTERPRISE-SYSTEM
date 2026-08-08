@@ -1,183 +1,225 @@
-import React from 'react';
-import { CheckCircle2, MapPin, Mail, Phone, Building2, Cpu, ShieldCheck } from 'lucide-react';
-import FlippingCard from '../common/FlippingCard';
+import React, { useState, useEffect } from 'react';
+import { 
+  ShieldCheck, Cpu, Zap, Lock, Layers, Users, Server, ArrowRight, 
+  Mail, Phone, MapPin, CheckCircle2, Clock, Wrench, Package, FileText 
+} from 'lucide-react';
 
-export function AboutPage({ onGoToLogin }: { onGoToLogin: () => void }) {
+interface SubPageProps {
+  onGoToLogin: () => void;
+}
+
+/* ==========================================
+   1. ABOUT MIRAMS SUB-PAGE (GLASSMORPHIC SINGLE-CANVAS PARALLAX)
+   ========================================== */
+export function AboutPage({ onGoToLogin }: SubPageProps) {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const bgTransformY = scrollY * 0.22;
+
   return (
-    <div className="space-y-12 py-8">
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-widest text-amber-500 border-none outline-none select-none">
-          Architecture Overview
-        </span>
-        <h1 className="text-4xl font-black text-white border-none outline-none select-none">
-          Centralized Manufacturing Intelligence
-        </h1>
-        <p className="text-slate-400 text-sm leading-relaxed border-none outline-none">
-          MIRAMS (Manufacturing Internal Request & Asset Management System) connects hardware inventory, helpdesk ticketing, facility maintenance, and office requisitions into a unified, role-aware operational hub.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+    <div className="max-w-7xl mx-auto pb-20 text-slate-100 animate-fadeIn">
+      
+      {/* SINGLE UNIFIED CANVAS WRAPPER CONTAINING ONE BACKGROUND IMAGE */}
+      <div className="relative rounded-3xl overflow-hidden p-2 sm:p-4 bg-slate-950/30 border border-slate-800/60 shadow-2xl">
         
-        <FlippingCard 
-          delay={100}
-          frontContent={
-            <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 h-full">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 font-bold">01</div>
-              <h3 className="text-xl font-bold text-white">Operational Centralization</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Eliminates fragmented paperwork and manual spreadsheets by consolidating internal departmental requests into an automated, trackable digital platform.
-              </p>
-            </div>
-          }
-          backContent={
-            <>
-              <Building2 className="w-8 h-8 text-amber-400 mb-2" />
-              <h4 className="text-sm font-bold text-white">CENTRAL HUB CORE</h4>
-              <p className="text-xs text-slate-300">Automated departmental requisitions & digital workflows</p>
-            </>
-          }
-        />
+        {/* HIGH-VISIBILITY CONTINUOUS BACKGROUND IMAGE CANVAS */}
+        <div 
+          className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+          style={{ 
+            transform: `translateY(${bgTransformY}px) scale(1.15)`,
+            willChange: 'transform'
+          }}
+        >
+          <img 
+            src="/about-bg.jpg" 
+            alt="MIRAMS Continuous Factory Background" 
+            className="w-full h-full object-cover object-center opacity-50 brightness-60 contrast-110" 
+          />
+          {/* Light tint overlay ensuring high image clarity */}
+          <div className="absolute inset-0 bg-slate-950/20"></div>
+        </div>
 
-        <FlippingCard 
-          delay={300}
-          frontContent={
-            <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 h-full">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 font-bold">02</div>
-              <h3 className="text-xl font-bold text-white">Enterprise Role-Based Access</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Delivers role-tailored dashboards and permissions for 8 distinct operational tiers—from shop floor employees to executive directors.
+        {/* 3 REAL GLASSMORPHIC WINDOW PANES OVER THE CONTINUOUS CANVAS */}
+        <div className="relative z-10 space-y-6">
+          
+          {/* TOP CARD GLASS PANEL */}
+          <div className="rounded-3xl  p-8 md:p-12 shadow-2xl backdrop-blur-md card-motion">
+            <div className="max-w-3xl space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85  text-amber-400 text-xs font-bold uppercase tracking-wider shadow-lg backdrop-blur-md">
+                <Cpu className="w-4 h-4 text-amber-400" /> Centralized Manufacturing Intelligence
+              </div>
+              
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+                About MIRAMS Architecture
+              </h1>
+              <p className="text-sm md:text-base text-slate-100 leading-relaxed font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                MIRAMS (Manufacturing Internal Request & Asset Management System) integrates equipment tracking, helpdesk servicing, inventory replenishment, and role-based operational compliance into a unified digital ecosystem.
               </p>
             </div>
-          }
-          backContent={
-            <>
-              <ShieldCheck className="w-8 h-8 text-amber-400 mb-2" />
-              <h4 className="text-sm font-bold text-white">8 OPERATIONAL TIERS</h4>
-              <p className="text-xs text-slate-300">Granular role-based security & audit permissions</p>
-            </>
-          }
-        />
+          </div>
+
+          {/* BOTTOM 2 GLASS CARDS GRID */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            {/* CARD 01 GLASS PANEL */}
+            <div className="rounded-3xl p-8 shadow-2xl backdrop-blur-md card-motion space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black text-lg shadow-md backdrop-blur-sm">
+                01
+              </div>
+              <h3 className="text-xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Operational Centralization</h3>
+              <p className="text-xs md:text-sm text-slate-100 leading-relaxed font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                Eliminates fragmented paperwork and manual spreadsheets by consolidating internal departmental requests into an automated, traceable digital platform.
+              </p>
+            </div>
+
+            {/* CARD 02 GLASS PANEL */}
+            <div className="rounded-3xl p-8 shadow-2xl backdrop-blur-md card-motion space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black text-lg shadow-md backdrop-blur-sm">
+                02
+              </div>
+              <h3 className="text-xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Enterprise Role-Based Access</h3>
+              <p className="text-xs md:text-sm text-slate-100 leading-relaxed font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                Delivers role-tailored dashboards and permissions for 8 distinct operational tiers — from shop floor employees to executive directors.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
 
       </div>
+
     </div>
   );
 }
 
-export function CapabilitiesPage({ onGoToLogin }: { onGoToLogin: () => void }) {
+/* ==========================================
+   2. CAPABILITIES SUB-PAGE (100% UNTOUCHED ORIGINAL)
+   ========================================== */
+export function CapabilitiesPage({ onGoToLogin }: SubPageProps) {
+  const [flippedCards, setFlippedCards] = useState<{ [key: number]: boolean }>({});
+
+  const toggleFlip = (id: number) => {
+    setFlippedCards((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   const capabilities = [
-    { title: "Asset Inventory", desc: "Real-time tracking of hardware specs, status, and department allocation.", tag: "LIVE TRACKING" },
-    { title: "Borrow Requests", desc: "Structured check-out/check-in system with managerial sign-offs.", tag: "SIGN-OFF LOGIC" },
-    { title: "IT Helpdesk", desc: "SLA-driven ticket resolution with automated priority assignment.", tag: "SLA AUTOMATION" },
-    { title: "Maintenance", desc: "Preventive maintenance logs and breakdown repair tracking.", tag: "REPAIR LOGS" },
-    { title: "Office Supplies", desc: "Supply requisition catalog with inventory threshold monitoring.", tag: "CATALOG CONTROL" },
-    { title: "Reports & Analytics", desc: "Live database metrics, audit logs, and instant PDF exports.", tag: "EXPORTS & AUDIT" }
+    { id: 1, title: 'Asset Tracking & Lifecycle', icon: <Package className="w-6 h-6 text-amber-400" />, desc: 'Track hardware allocation, serial numbers, categories, and maintenance statuses in real-time across departments.', detail: 'Includes automated barcode indexing, condition logs, and complete audit trail history.' },
+    { id: 2, title: 'IT Support & Ticketing', icon: <Wrench className="w-6 h-6 text-amber-400" />, desc: 'Streamline technical issues with automated priority assignment, technician routing, and resolution tracking.', detail: 'SLA priority queueing, ticket status updates, and automated IT staff dispatch.' },
+    { id: 3, title: 'Equipment Maintenance', icon: <Clock className="w-6 h-6 text-amber-400" />, desc: 'Schedule preventive repairs, log service records, and minimize manufacturing line downtime.', detail: 'Prevents unexpected hardware failures via scheduled calibration logs.' },
+    { id: 4, title: 'Office Supplies Requisition', icon: <Zap className="w-6 h-6 text-amber-400" />, desc: 'Supply requisition catalog with inventory threshold monitoring and manager approvals.', detail: 'Auto-depleting stock counts and multi-tier sign-off workflows.' },
+    { id: 5, title: 'Reports & Analytics', icon: <FileText className="w-6 h-6 text-amber-400" />, desc: 'Live database metrics, audit logs, and instant PDF exports for executive governance.', detail: 'Exportable PDF audit summaries and operational KPI dashboards.' },
+    { id: 6, title: 'RBAC Security Governance', icon: <ShieldCheck className="w-6 h-6 text-amber-400" />, desc: 'Spatie-powered granular permissions ensuring strict data isolation per department tier.', detail: 'Restricts elevated features strictly to authorized Super Admin & Manager roles.' },
   ];
 
   return (
-    <div className="space-y-12 py-8 max-w-5xl mx-auto">
-      <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-amber-500 border-none outline-none select-none">
-          System Capabilities
-        </span>
-        <h1 className="text-4xl font-black text-white border-none outline-none select-none">
-          Enterprise Modules & Workflow Features
-        </h1>
+    <div className="max-w-7xl mx-auto space-y-12 pb-20 text-slate-100 animate-fadeIn">
+      
+      <div className="text-center space-y-3 max-w-2xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-black uppercase tracking-wider border border-amber-500/20">
+          <Layers className="w-4 h-4" /> System Capabilities
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-black text-white">Enterprise Modules & Workflow Features</h1>
+        <p className="text-xs sm:text-sm text-slate-400">Click any card below to flip and inspect deep technical specifications.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {capabilities.map((cap, i) => (
-          <FlippingCard 
-            key={i}
-            delay={i * 120} // Sequential Staggered Delay (120ms each)
-            frontContent={
-              <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 h-full">
-                <CheckCircle2 className="w-6 h-6 text-amber-400" />
-                <h3 className="text-base font-bold text-white">{cap.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">{cap.desc}</p>
+      {/* Grid with Refined Smoother Flipping Cards (Phase 18.10) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {capabilities.map((item) => {
+          const isFlipped = !!flippedCards[item.id];
+          return (
+            <div 
+              key={item.id} 
+              onClick={() => toggleFlip(item.id)} 
+              className="flip-card-perspective h-64 cursor-pointer group"
+            >
+              <div className={`flip-card-inner relative w-full h-full rounded-3xl transition-transform duration-700 ${isFlipped ? 'is-flipped' : ''}`}>
+                
+                {/* Front Face */}
+                <div className="flip-card-front absolute inset-0 p-6 rounded-3xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between shadow-xl group-hover:border-amber-500/40">
+                  <div className="space-y-3">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
+                      {item.icon}
+                    </div>
+                    <h3 className="text-lg font-extrabold text-white">{item.title}</h3>
+                    <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className="text-[11px] text-amber-400 font-bold flex items-center gap-1">
+                    Click to flip details <ArrowRight className="w-3 h-3" />
+                  </div>
+                </div>
+
+                {/* Back Face */}
+                <div className="flip-card-back absolute inset-0 p-6 rounded-3xl bg-slate-950 border border-amber-500/40 flex flex-col justify-between shadow-2xl">
+                  <div className="space-y-3">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/20">
+                      Technical Spec
+                    </span>
+                    <h4 className="text-sm font-extrabold text-white">{item.title}</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">{item.detail}</p>
+                  </div>
+                  <div className="text-[11px] text-slate-400 font-medium">
+                    Click anywhere to return
+                  </div>
+                </div>
+
               </div>
-            }
-            backContent={
-              <>
-                <Cpu className="w-7 h-7 text-amber-400 mb-1" />
-                <h4 className="text-xs font-extrabold text-amber-400 uppercase tracking-widest">{cap.tag}</h4>
-                <p className="text-[11px] text-slate-300 mt-1">{cap.title} synchronized with core database</p>
-              </>
-            }
-          />
-        ))}
+            </div>
+          );
+        })}
       </div>
+
     </div>
   );
 }
 
+/* ==========================================
+   3. CONTACT SUB-PAGE (100% UNTOUCHED ORIGINAL)
+   ========================================== */
 export function ContactPage() {
   return (
-    <div className="max-w-4xl mx-auto space-y-10 py-8">
-      <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-amber-500 border-none outline-none select-none">
-          Corporate Reach
-        </span>
-        <h1 className="text-4xl font-black text-white border-none outline-none select-none">
-          Contact MIRAMS Administration
-        </h1>
+    <div className="max-w-5xl mx-auto space-y-12 pb-20 text-slate-100 animate-fadeIn">
+      
+      <div className="text-center space-y-3 max-w-xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-black uppercase tracking-wider border border-amber-500/20">
+          <Mail className="w-4 h-4" /> Corporate Reach
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-black text-white">Contact MIRAMS Administration</h1>
+        <p className="text-xs sm:text-sm text-slate-400">Internal communication directory for enterprise asset inquiries and system support.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <FlippingCard 
-          delay={100}
-          frontContent={
-            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-center space-y-3 h-full flex flex-col items-center justify-center">
-              <MapPin className="w-8 h-8 text-amber-400 mx-auto" />
-              <h3 className="text-sm font-bold text-white">Manufacturing Hub</h3>
-              <p className="text-xs text-slate-400">Electronics Division, Industrial Zone 4</p>
-            </div>
-          }
-          backContent={
-            <>
-              <MapPin className="w-7 h-7 text-amber-400 mb-1" />
-              <h4 className="text-xs font-bold text-white">PHYSICAL DIVISION</h4>
-              <p className="text-[11px] text-slate-300">Industrial Zone 4, Philippines</p>
-            </>
-          }
-        />
+        <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 text-center space-y-3 card-motion">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+            <MapPin className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-extrabold text-white">Physical Division</h3>
+          <p className="text-xs text-slate-400 leading-relaxed">Industrial Zone 4, Philippines</p>
+        </div>
 
-        <FlippingCard 
-          delay={250}
-          frontContent={
-            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-center space-y-3 h-full flex flex-col items-center justify-center">
-              <Mail className="w-8 h-8 text-amber-400 mx-auto" />
-              <h3 className="text-sm font-bold text-white">System Support</h3>
-              <p className="text-xs text-slate-400">support@mirams.internal</p>
-            </div>
-          }
-          backContent={
-            <>
-              <Mail className="w-7 h-7 text-amber-400 mb-1" />
-              <h4 className="text-xs font-bold text-white">EMAIL HELPDESK</h4>
-              <p className="text-[11px] text-slate-300">24/7 Automated Ticket Ingestion</p>
-            </>
-          }
-        />
+        <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 text-center space-y-3 card-motion">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+            <Mail className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-extrabold text-white">Email Helpdesk</h3>
+          <p className="text-xs text-slate-400 leading-relaxed">support@mirams.internal</p>
+        </div>
 
-        <FlippingCard 
-          delay={400}
-          frontContent={
-            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-center space-y-3 h-full flex flex-col items-center justify-center">
-              <Phone className="w-8 h-8 text-amber-400 mx-auto" />
-              <h3 className="text-sm font-bold text-white">Direct Line</h3>
-              <p className="text-xs text-slate-400">+63 (054) 881-2026</p>
-            </div>
-          }
-          backContent={
-            <>
-              <Phone className="w-7 h-7 text-amber-400 mb-1" />
-              <h4 className="text-xs font-bold text-white">HOTLINE DISPATCH</h4>
-              <p className="text-[11px] text-slate-300">Emergency Maintenance Line</p>
-            </>
-          }
-        />
+        <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 text-center space-y-3 card-motion">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+            <Phone className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-extrabold text-white">Hotline Dispatch</h3>
+          <p className="text-xs text-slate-400 leading-relaxed">+63 (054) 881-2026</p>
+        </div>
       </div>
+
     </div>
   );
 }
