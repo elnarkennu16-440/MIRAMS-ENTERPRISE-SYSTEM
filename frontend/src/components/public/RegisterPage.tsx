@@ -20,7 +20,6 @@ export default function RegisterPage({ onBackToLogin, onGoToHome }: RegisterPage
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  // Requestable roles list (Strict Rule: EXCLUDES Super Admin)
   const requestableRoles = [
     'Employee',
     'Department Manager',
@@ -32,7 +31,6 @@ export default function RegisterPage({ onBackToLogin, onGoToHome }: RegisterPage
   ];
 
   useEffect(() => {
-    // Fetch departments for lookup dropdown
     const fetchDepartments = async () => {
       try {
         const res = await api.get('/departments');
@@ -78,24 +76,20 @@ export default function RegisterPage({ onBackToLogin, onGoToHome }: RegisterPage
     }
   };
 
- // SUCCESS STATE SCREEN WITH HIGH-VISIBILITY BACKGROUND IMAGE
   if (submitted) {
     return (
       <div className="relative min-h-screen bg-slate-950 flex items-center justify-center p-6 text-white font-sans overflow-hidden">
         
-        {/* Adjusted Background Image for High Visibility */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img 
             src="/hero-bg.jpg" 
             alt="Manufacturing Floor" 
             className="w-full h-full object-cover object-center opacity-75 brightness-90 contrast-110" 
           />
-          {/* Subtle vignette gradient so details remain visible */}
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/40 to-slate-950/80"></div>
           <div className="absolute inset-0 bg-slate-950/20"></div>
         </div>
 
-        {/* Elevated Confirmation Glass Card */}
         <div className="relative z-10 max-w-md w-full p-8 rounded-3xl bg-slate-950/90 border border-amber-500/50 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md space-y-6 text-center animate-fadeIn">
           
           <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto shadow-inner">

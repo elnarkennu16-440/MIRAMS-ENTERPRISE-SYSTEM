@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
+import { Lock, Mail, Phone, MapPin, ExternalLink, ArrowUp, Activity } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 
 interface PublicFooterProps {
@@ -8,8 +8,12 @@ interface PublicFooterProps {
 }
 
 export default function PublicFooter({ setCurrentView, onGoToLogin }: PublicFooterProps) {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-slate-950 border-t border-slate-800 text-slate-400 pt-16 pb-12 px-6">
+    <footer className="bg-slate-950 border-t border-slate-800 text-slate-400 pt-16 pb-12 px-6 relative z-10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/60">
         
         {/* Brand Summary */}
@@ -55,9 +59,19 @@ export default function PublicFooter({ setCurrentView, onGoToLogin }: PublicFoot
 
       </div>
 
-      <div className="max-w-7xl mx-auto pt-6 flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-500">
+      <div className="max-w-7xl mx-auto pt-6 flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
         <p>© 2026 MIRAMS Manufacturing Enterprise. All rights reserved.</p>
-        <p>Phase 15 UI Modernization Framework • Production Build v15.3</p>
+        
+        <div className="flex items-center gap-4">
+          <span>Phase 20 UI/UX Master Framework</span>
+          <button 
+            onClick={scrollToTop}
+            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 transition border border-slate-800 flex items-center gap-1"
+            title="Back to Top"
+          >
+            <ArrowUp className="w-3.5 h-3.5" /> Top
+          </button>
+        </div>
       </div>
     </footer>
   );

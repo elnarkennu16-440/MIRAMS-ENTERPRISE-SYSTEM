@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
   ShieldCheck, Cpu, Zap, Lock, Layers, Users, Server, ArrowRight, 
-  Mail, Phone, MapPin, CheckCircle2, Clock, Wrench, Package, FileText 
+  Mail, Phone, MapPin, CheckCircle2, Clock, Wrench, Package, FileText,
+  Activity, Database, Shield
 } from 'lucide-react';
 
 interface SubPageProps {
@@ -9,7 +10,7 @@ interface SubPageProps {
 }
 
 /* ==========================================
-   1. ABOUT MIRAMS SUB-PAGE (GLASSMORPHIC SINGLE-CANVAS PARALLAX)
+   1. ABOUT MIRAMS SUB-PAGE (3D ENTRANCE REVEAL & GLASSMORPHIC PARALLAX)
    ========================================== */
 export function AboutPage({ onGoToLogin }: SubPageProps) {
   const [scrollY, setScrollY] = useState(0);
@@ -25,8 +26,8 @@ export function AboutPage({ onGoToLogin }: SubPageProps) {
   return (
     <div className="max-w-7xl mx-auto pb-20 text-slate-100 animate-fadeIn">
       
-      {/* SINGLE UNIFIED CANVAS WRAPPER CONTAINING ONE BACKGROUND IMAGE */}
-      <div className="relative rounded-3xl overflow-hidden p-2 sm:p-4 bg-slate-950/30 border border-slate-800/60 shadow-2xl">
+      {/* SINGLE UNIFIED CANVAS WRAPPER CONTAINING CONTINUOUS BACKGROUND IMAGE */}
+      <div className="relative rounded-3xl overflow-hidden p-3 sm:p-6 bg-slate-950/30 border border-slate-800/60 shadow-2xl">
         
         {/* HIGH-VISIBILITY CONTINUOUS BACKGROUND IMAGE CANVAS */}
         <div 
@@ -39,20 +40,19 @@ export function AboutPage({ onGoToLogin }: SubPageProps) {
           <img 
             src="/about-bg.jpg" 
             alt="MIRAMS Continuous Factory Background" 
-            className="w-full h-full object-cover object-center opacity-50 brightness-60 contrast-110" 
+            className="w-full h-full object-cover object-center opacity-65 brightness-90 contrast-110" 
           />
-          {/* Light tint overlay ensuring high image clarity */}
-          <div className="absolute inset-0 bg-slate-950/20"></div>
+          <div className="absolute inset-0 bg-slate-950/25"></div>
         </div>
 
-        {/* 3 REAL GLASSMORPHIC WINDOW PANES OVER THE CONTINUOUS CANVAS */}
-        <div className="relative z-10 space-y-6">
+        {/* 3D REVEAL ENGINE: GLASSMORPHIC PANELS WITH STAGGERED 3D TILT */}
+        <div className="relative z-10 space-y-8">
           
           {/* TOP CARD GLASS PANEL */}
-          <div className="rounded-3xl  p-8 md:p-12 shadow-2xl backdrop-blur-md card-motion">
+          <div className="rounded-3xl bg-slate-950/40 border border-amber-500/50 p-8 md:p-12 shadow-2xl backdrop-blur-xl card-motion">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85  text-amber-400 text-xs font-bold uppercase tracking-wider shadow-lg backdrop-blur-md">
-                <Cpu className="w-4 h-4 text-amber-400" /> Centralized Manufacturing Intelligence
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85 border border-amber-500/50 text-amber-400 text-xs font-bold uppercase tracking-wider shadow-lg backdrop-blur-md">
+                <Cpu className="w-4 h-4 text-amber-400 animate-pulse" /> Centralized Manufacturing Intelligence
               </div>
               
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
@@ -68,7 +68,7 @@ export function AboutPage({ onGoToLogin }: SubPageProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {/* CARD 01 GLASS PANEL */}
-            <div className="rounded-3xl p-8 shadow-2xl backdrop-blur-md card-motion space-y-4">
+            <div className="rounded-3xl bg-slate-950/40 border border-slate-700/60 p-8 shadow-2xl backdrop-blur-xl card-motion space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black text-lg shadow-md backdrop-blur-sm">
                 01
               </div>
@@ -79,13 +79,48 @@ export function AboutPage({ onGoToLogin }: SubPageProps) {
             </div>
 
             {/* CARD 02 GLASS PANEL */}
-            <div className="rounded-3xl p-8 shadow-2xl backdrop-blur-md card-motion space-y-4">
+            <div className="rounded-3xl bg-slate-950/40 border border-slate-700/60 p-8 shadow-2xl backdrop-blur-xl card-motion space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black text-lg shadow-md backdrop-blur-sm">
                 02
               </div>
               <h3 className="text-xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Enterprise Role-Based Access</h3>
               <p className="text-xs md:text-sm text-slate-100 leading-relaxed font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
                 Delivers role-tailored dashboards and permissions for 8 distinct operational tiers — from shop floor employees to executive directors.
+              </p>
+            </div>
+
+          </div>
+
+          {/* EXPANDED ARCHITECTURE PILLARS (ADDITIONAL NARRATIVE) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+            
+            <div className="p-6 rounded-3xl bg-slate-950/50 border border-slate-800/80 backdrop-blur-xl space-y-3 card-motion">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <Database className="w-5 h-5" />
+              </div>
+              <h4 className="text-base font-extrabold text-white">Relational Integrity</h4>
+              <p className="text-xs text-slate-200 leading-relaxed font-medium">
+                Structured foreign keys ensure non-volatile relationships between assets, borrow records, maintenance logs, and department tiers.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-3xl bg-slate-950/50 border border-slate-800/80 backdrop-blur-xl space-y-3 card-motion">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <Activity className="w-5 h-5" />
+              </div>
+              <h4 className="text-base font-extrabold text-white">Automated Audit Trails</h4>
+              <p className="text-xs text-slate-200 leading-relaxed font-medium">
+                Interceptors log user actions, status modifications, and approvals with timestamped IP addresses for regulatory compliance.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-3xl bg-slate-950/50 border border-slate-800/80 backdrop-blur-xl space-y-3 card-motion">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <Shield className="w-5 h-5" />
+              </div>
+              <h4 className="text-base font-extrabold text-white">Sanctum Token Gate</h4>
+              <p className="text-xs text-slate-200 leading-relaxed font-medium">
+                Restful endpoints are secured via bearer tokens preventing unauthorized cross-origin request forgery or parameter tampering.
               </p>
             </div>
 
@@ -100,7 +135,7 @@ export function AboutPage({ onGoToLogin }: SubPageProps) {
 }
 
 /* ==========================================
-   2. CAPABILITIES SUB-PAGE (100% UNTOUCHED ORIGINAL)
+   2. CAPABILITIES SUB-PAGE
    ========================================== */
 export function CapabilitiesPage({ onGoToLogin }: SubPageProps) {
   const [flippedCards, setFlippedCards] = useState<{ [key: number]: boolean }>({});
@@ -129,7 +164,6 @@ export function CapabilitiesPage({ onGoToLogin }: SubPageProps) {
         <p className="text-xs sm:text-sm text-slate-400">Click any card below to flip and inspect deep technical specifications.</p>
       </div>
 
-      {/* Grid with Refined Smoother Flipping Cards (Phase 18.10) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {capabilities.map((item) => {
           const isFlipped = !!flippedCards[item.id];
@@ -180,7 +214,7 @@ export function CapabilitiesPage({ onGoToLogin }: SubPageProps) {
 }
 
 /* ==========================================
-   3. CONTACT SUB-PAGE (100% UNTOUCHED ORIGINAL)
+   3. CONTACT SUB-PAGE
    ========================================== */
 export function ContactPage() {
   return (
